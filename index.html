@@ -1,19 +1,648 @@
-<!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuấn - Portfolio</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0f172a',
+                        secondary: '#38bdf8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            },
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .dark-mode-toggle {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            border-radius: 12px;
+            background-color: #e2e8f0;
+            transition: background-color 0.3s;
+        }
+        .dark-mode-toggle.dark {
+            background-color: #334155;
+        }
+        .dark-mode-toggle span {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: white;
+            transition: transform 0.3s;
+        }
+        .dark-mode-toggle.dark span {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body class="bg-white text-primary dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-xl font-bold text-secondary">Tuấn</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium hover:text-secondary transition">Trang chủ</a>
+                    <a href="#about" class="text-sm font-medium hover:text-secondary transition">Giới thiệu</a>
+                    <a href="#projects" class="text-sm font-medium hover:text-secondary transition">Dự án</a>
+                    <a href="#resume" class="text-sm font-medium hover:text-secondary transition">Kinh nghiệm</a>
+                    <a href="#contact" class="text-sm font-medium hover:text-secondary transition">Liên hệ</a>
+                    <button id="darkModeToggle" class="dark-mode-toggle">
+                        <span></span>
+                    </button>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobileMenuButton" class="p-2">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-gray-900 shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:text-secondary transition">Trang chủ</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:text-secondary transition">Giới thiệu</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium hover:text-secondary transition">Dự án</a>
+                <a href="#resume" class="block px-3 py-2 rounded-md text-base font-medium hover:text-secondary transition">Kinh nghiệm</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium hover:text-secondary transition">Liên hệ</a>
+                <div class="px-3 py-2">
+                    <button id="darkModeToggleMobile" class="dark-mode-toggle">
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Xin chào, tôi là <span class="text-secondary">Tuấn</span></h1>
+                    <h2 class="text-xl md:text-2xl font-medium mb-6">Sinh viên An toàn thông tin & Freelancer</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-8 max-w-lg">
+                        Tôi đam mê bảo mật thông tin và phát triển phần mềm. Luôn tìm kiếm cơ hội để học hỏi và áp dụng kiến thức vào thực tế.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#contact" class="px-6 py-3 bg-secondary text-white rounded-md font-medium hover:bg-blue-500 transition">Liên hệ ngay</a>
+                        <a href="#projects" class="px-6 py-3 border border-secondary text-secondary rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition">Xem dự án</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-secondary">
+                            <img src="http://static.photos/technology/640x360/1" alt="Tuấn" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-5 -right-5 bg-white dark:bg-gray-800 p-3 rounded-full shadow-lg">
+                            <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
+                                <i data-feather="code" class="text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-20 flex justify-center space-x-6">
+                <a href="#" class="text-gray-500 hover:text-secondary dark:hover:text-secondary transition">
+                    <i data-feather="github"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-secondary dark:hover:text-secondary transition">
+                    <i data-feather="linkedin"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-secondary dark:hover:text-secondary transition">
+                    <i data-feather="facebook"></i>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-secondary dark:hover:text-secondary transition">
+                    <i data-feather="twitter"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Giới thiệu</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-10 md:mb-0" data-aos="fade-right">
+                    <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                        <div class="w-32 h-32 mx-auto rounded-full overflow-hidden mb-6">
+                            <img src="http://static.photos/technology/320x240/2" alt="Tuấn" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2">Nguyễn Văn Tuấn</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-center mb-4">Sinh viên An toàn thông tin</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 text-center">
+                            "Bảo mật không phải là sản phẩm, mà là quá trình."
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-2/3 md:pl-12" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-6">Kỹ năng & Công nghệ</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-3">
+                                    <i data-feather="shield" class="text-secondary w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-medium">Bảo mật mạng</h4>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Suricata, pfSense, Snort</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-3">
+                                    <i data-feather="code" class="text-secondary w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-medium">Lập trình</h4>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Python, JavaScript, C++</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-3">
+                                    <i data-feather="globe" class="text-secondary w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-medium">Web Development</h4>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">React, Next.js, Node.js</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-3">
+                                    <i data-feather="database" class="text-secondary w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-medium">Cơ sở dữ liệu</h4>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">MySQL, MongoDB, PostgreSQL</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-3">
+                                    <i data-feather="lock" class="text-secondary w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-medium">Mật mã học</h4>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">AES, RSA, ECC</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow">
+                            <div class="flex items-center mb-2">
+                                <div class="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-3">
+                                    <i data-feather="cloud" class="text-secondary w-4 h-4"></i>
+                                </div>
+                                <h4 class="font-medium">Điện toán đám mây</h4>
+                            </div>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">AWS, Docker, Kubernetes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Dự án</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/technology/640x360/3" alt="Project 1" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Hệ thống phát hiện xâm nhập</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Hệ thống phát hiện xâm nhập mạng sử dụng Suricata và ELK Stack để phân tích log.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">Suricata</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">ELK Stack</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">Python</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-secondary hover:underline flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-1"></i> Code
+                            </a>
+                            <a href="#" class="text-secondary hover:underline flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-1"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/technology/640x360/4" alt="Project 2" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Website bảo mật thông tin</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Trang web giáo dục về bảo mật thông tin với các bài viết và công cụ kiểm tra bảo mật.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">Next.js</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">Tailwind CSS</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">Node.js</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-secondary hover:underline flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-1"></i> Code
+                            </a>
+                            <a href="#" class="text-secondary hover:underline flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-1"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-white dark:bg-gray-700 rounded-lg overflow-hidden shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-48 overflow-hidden">
+                        <img src="http://static.photos/technology/640x360/5" alt="Project 3" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Công cụ quét lỗ hổng</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">
+                            Công cụ quét lỗ hổng bảo mật tự động cho các ứng dụng web sử dụng Python.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">Python</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">Nmap</span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded">SQLi</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-secondary hover:underline flex items-center">
+                                <i data-feather="github" class="w-4 h-4 mr-1"></i> Code
+                            </a>
+                            <a href="#" class="text-secondary hover:underline flex items-center">
+                                <i data-feather="external-link" class="w-4 h-4 mr-1"></i> Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center px-6 py-3 border border-secondary text-secondary rounded-md font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    Xem thêm dự án
+                    <i data-feather="arrow-right" class="w-4 h-4 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Kinh nghiệm & Học vấn</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Experience -->
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <i data-feather="briefcase" class="w-6 h-6 mr-2 text-secondary"></i>
+                        Kinh nghiệm làm việc
+                    </h3>
+                    <div class="space-y-8">
+                        <!-- Experience 1 -->
+                        <div class="relative pl-8 pb-8 border-l-2 border-secondary">
+                            <div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-secondary"></div>
+                            <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold">Thực tập sinh An ninh mạng</h4>
+                                    <span class="text-sm bg-secondary text-white px-2 py-1 rounded">2023 - Hiện tại</span>
+                                </div>
+                                <p class="text-gray-600 dark:text-gray-300 mb-2">Công ty ABC</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">
+                                    - Phân tích và giám sát bảo mật hệ thống<br>
+                                    - Tham gia triển khai hệ thống IDS/IPS<br>
+                                    - Kiểm thử xâm nhập ứng dụng web
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Experience 2 -->
+                        <div class="relative pl-8 pb-8 border-l-2 border-secondary">
+                            <div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-secondary"></div>
+                            <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold">Freelancer</h4>
+                                    <span class="text-sm bg-secondary text-white px-2 py-1 rounded">2021 - 2023</span>
+                                </div>
+                                <p class="text-gray-600 dark:text-gray-300 mb-2">Làm việc tự do</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">
+                                    - Phát triển ứng dụng web<br>
+                                    - Tư vấn bảo mật cho doanh nghiệp nhỏ<br>
+                                    - Viết bài về chủ đề bảo mật
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Education -->
+                <div data-aos="fade-left">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center">
+                        <i data-feather="book" class="w-6 h-6 mr-2 text-secondary"></i>
+                        Học vấn
+                    </h3>
+                    <div class="space-y-8">
+                        <!-- Education 1 -->
+                        <div class="relative pl-8 pb-8 border-l-2 border-secondary">
+                            <div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-secondary"></div>
+                            <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold">Đại học XYZ</h4>
+                                    <span class="text-sm bg-secondary text-white px-2 py-1 rounded">2020 - 2024</span>
+                                </div>
+                                <p class="text-gray-600 dark:text-gray-300 mb-2">Cử nhân An toàn thông tin</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">
+                                    - GPA: 3.5/4.0<br>
+                                    - Thành viên CLB An ninh mạng<br>
+                                    - Tham gia nhiều cuộc thi CTF
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Education 2 -->
+                        <div class="relative pl-8 pb-8 border-l-2 border-secondary">
+                            <div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-secondary"></div>
+                            <div class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow">
+                                <div class="flex justify-between items-start mb-2">
+                                    <h4 class="font-bold">Chứng chỉ CEH</h4>
+                                    <span class="text-sm bg-secondary text-white px-2 py-1 rounded">2022</span>
+                                </div>
+                                <p class="text-gray-600 dark:text-gray-300 mb-2">EC-Council</p>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">
+                                    - Certified Ethical Hacker<br>
+                                    - Hiểu biết sâu về kiểm thử xâm nhập<br>
+                                    - Kỹ thuật hacking và phòng thủ
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center px-6 py-3 bg-secondary text-white rounded-md font-medium hover:bg-blue-500 transition">
+                    <i data-feather="download" class="w-4 h-4 mr-2"></i>
+                    Tải CV
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold mb-4">Liên hệ</h2>
+                <div class="w-20 h-1 bg-secondary mx-auto"></div>
+            </div>
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2" data-aos="fade-right">
+                    <h3 class="text-2xl font-bold mb-6">Thông tin liên hệ</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-8">
+                        Bạn có câu hỏi hoặc muốn hợp tác? Hãy liên hệ với tôi qua form này hoặc các phương thức bên dưới.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-4">
+                                <i data-feather="mail" class="text-secondary w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Email</h4>
+                                <p class="text-gray-600 dark:text-gray-300">tuan@example.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-4">
+                                <i data-feather="phone" class="text-secondary w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Điện thoại</h4>
+                                <p class="text-gray-600 dark:text-gray-300">+84 123 456 789</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mr-4">
+                                <i data-feather="map-pin" class="text-secondary w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Địa chỉ</h4>
+                                <p class="text-gray-600 dark:text-gray-300">Hà Nội, Việt Nam</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <h4 class="font-medium mb-4">Mạng xã hội</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition">
+                                <i data-feather="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition">
+                                <i data-feather="linkedin" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition">
+                                <i data-feather="facebook" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center hover:bg-secondary hover:text-white transition">
+                                <i data-feather="twitter" class="w-5 h-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <form class="bg-white dark:bg-gray-700 p-6 rounded-lg shadow-lg">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2">Họ và tên</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-secondary dark:bg-gray-800">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-secondary dark:bg-gray-800">
+                        </div>
+                        <div class="mb-4">
+                            <label for="subject" class="block text-gray-700 dark:text-gray-300 mb-2">Chủ đề</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-secondary dark:bg-gray-800">
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-gray-700 dark:text-gray-300 mb-2">Nội dung</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-secondary dark:bg-gray-800"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-secondary text-white py-3 rounded-md font-medium hover:bg-blue-500 transition">
+                            Gửi tin nhắn
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="flex items-center space-x-2">
+                        <span class="text-xl font-bold text-secondary">Tuấn</span>
+                    </a>
+                    <p class="mt-2 text-gray-300">Sinh viên An toàn thông tin & Freelancer</p>
+                </div>
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-4 md:space-y-0">
+                    <div>
+                        <h4 class="font-bold mb-3">Điều hướng</h4>
+                        <ul class="space-y-2">
+                            <li><a href="#home" class="text-gray-300 hover:text-secondary transition">Trang chủ</a></li>
+                            <li><a href="#about" class="text-gray-300 hover:text-secondary transition">Giới thiệu</a></li>
+                            <li><a href="#projects" class="text-gray-300 hover:text-secondary transition">Dự án</a></li>
+                            <li><a href="#resume" class="text-gray-300 hover:text-secondary transition">Kinh nghiệm</a></li>
+                            <li><a href="#contact" class="text-gray-300 hover:text-secondary transition">Liên hệ</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-3">Liên hệ</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i data-feather="mail" class="w-4 h-4 mr-2 text-secondary"></i>
+                                <span class="text-gray-300">tuan@example.com</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i data-feather="phone" class="w-4 h-4 mr-2 text-secondary"></i>
+                                <span class="text-gray-300">+84 123 456 789</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i data-feather="map-pin" class="w-4 h-4 mr-2 text-secondary"></i>
+                                <span class="text-gray-300">Hà Nội, Việt Nam</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2023 Tuấn. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-secondary transition">
+                        <i data-feather="github"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-secondary transition">
+                        <i data-feather="linkedin"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-secondary transition">
+                        <i data-feather="facebook"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-secondary transition">
+                        <i data-feather="twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Initialize feather icons
+        feather.replace();
+
+        // Dark mode toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const darkModeToggleMobile = document.getElementById('darkModeToggleMobile');
+        
+        if (localStorage.getItem('darkMode') === 'true' || 
+            (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            darkModeToggle.classList.add('dark');
+            darkModeToggleMobile.classList.add('dark');
+        }
+        
+        [darkModeToggle, darkModeToggleMobile].forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                toggle.classList.toggle('dark');
+                localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                feather.replace();
+            } else {
+                icon.setAttribute('data-feather', 'x');
+                feather.replace();
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const icon = mobileMenuButton.querySelector('i');
+                        icon.setAttribute('data-feather', 'menu');
+                        feather.replace();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
 </html>

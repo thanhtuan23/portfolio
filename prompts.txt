@@ -1,0 +1,35 @@
+Create a modern, responsive personal portfolio website using **Next.js**, **Tailwind CSS**, and **TypeScript**.
+
+Requirements:
+
+1. **UI Design:**
+   - Clean and modern interface with a `hero + section` layout style.
+   - Primary colors: #0f172a (dark navy) and #38bdf8 (sky blue).
+   - Use a sans-serif font (preferably Google Fonts: Inter or Roboto).
+   - Support for dark mode is preferred.
+
+2. **Pages Structure:**
+   - **Homepage (`/`)**: Introduction section with avatar, headline, short bio (e.g., "Tôi là Tuấn, sinh viên An toàn thông tin & freelancer"), and social media links.
+   - **About**: List of skills, tools and technologies used (e.g., Suricata, pfSense, Python, etc.).
+   - **Projects**: Showcase of personal projects with title, short description, tech stack used, and GitHub/demo links.
+   - **Resume**: Timeline or card-based display of education, certifications, and work experience.
+   - **Contact**: Contact form (name, email, message) and social media/contact links.
+
+3. **Functionality:**
+   - Use `next/image` for optimized images.
+   - Use `next/head` for SEO enhancement.
+   - Proper routing with `next/link`.
+   - Easily deployable to platforms like Vercel.
+
+4. **Folder Structure:**
+   - `pages/`: for all route components.
+   - `components/`: reusable UI components (Navbar, Footer, Card, etc.).
+   - `public/`: avatar, icons, and image assets.
+
+5. **Enhancements (Optional but Recommended):**
+   - Use `Framer Motion` for smooth animations.
+   - Use `react-icons` for social media and UI icons.
+   - Clean, well-commented, and scalable code.
+
+📝 **Important Note**:  
+> All the **content displayed on the website must be written in Vietnamese**, including headings, project descriptions, skill details, etc.
